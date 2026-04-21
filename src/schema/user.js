@@ -8,13 +8,13 @@ const userSchema = new Schema({
     type: String,
     required: true,
     unique:true,
-    minLength:5,
+    minlength:5,
   }, 
   email: {
     type: String,
     required: true,
     unique:true,
-    minLength:5,
+    minlength:5,
 
     //custom validator
     validate: {
@@ -27,7 +27,7 @@ const userSchema = new Schema({
   password:{
     type:String,
     required: true,
-    minLength:5
+    minlength:5
   }
   
 },{timestamps:true});
@@ -48,9 +48,10 @@ userSchema.pre('save',function modifyPassword(next){
 
   user.password = hashedPassword
 
- 
+ next()
+
 })
 
-const user = mongoose.model("User", userSchema) //create User named collection using userSchema
+const User = mongoose.model("User", userSchema) //create User named collection using userSchema
 
-export default user
+export default User

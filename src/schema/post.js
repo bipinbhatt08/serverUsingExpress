@@ -3,7 +3,7 @@ const postSchema = mongoose.Schema({
     caption:{
         type:String,
         required:true,
-        minLength:5,
+        minlength:5,
     },
     image:{
         type:String,
