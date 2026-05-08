@@ -5,10 +5,28 @@ import apiRouter from './routing/apiRouter.js'
 import globalErrorHandler from './utils/globalErrorHandler.js'
 import ip from 'ip'
 import rateLimit from 'express-rate-limit'
-
+import cors from 'cors'
 const app = express() // this app is a server object instance
 const PORT = 3000
 
+const allowedOrigins = [
+  "http://localhost:5173",     // React dev (Vite)
+]
+
+app.use(cors({
+  origin: function (origin, callback) {
+    // allow tools like Postman (no origin)
+    if (!origin) return callback(null, true)
+
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true)
+    }
+
+    return callback(new Error("Not allowed by CORS"))
+  },
+
+  credentials: true
+}))
 
 const limiter = rateLimit({
 	windowMs: 1 * 60 * 1000, // 1minutes
@@ -17,7 +35,7 @@ const limiter = rateLimit({
 })
 
 // Apply the rate limiting middleware to all requests.
-app.use(limiter)
+// app.use(limiter)
 
 
 // “For every incoming request, execute this function before reaching route handlers.”
